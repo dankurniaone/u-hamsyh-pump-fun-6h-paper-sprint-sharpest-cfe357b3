@@ -30,15 +30,15 @@ SOL = makefun_bot.LAMPORTS_PER_SOL
 # --- entry filters -------------------------------------------------------
 MIN_AGE_SLOTS = 250          # let the first snipe wave pass
 WINDOW_TRADES = 40           # tape length the signal reads
-MIN_NET_FLOW_SOL = 2.0       # net buy volume inside the window
-MIN_BUYERS = 6               # distinct buying wallets inside the window
-MAX_BUYER_SHARE = 0.55       # one wallet may not dominate the flow
-MIN_PRICE_UP = 0.10          # price gain across the window
-MAX_PRICE_UP = 0.60          # already vertical: too late
-NEAR_HIGH = 0.96             # price must sit near the window high
-MIN_REAL_RESERVE_SOL = 3.0   # curve must hold some real SOL
-MAX_REAL_RESERVE_SOL = 40.0  # near graduation the move is mostly done
-STAKE_SOL = 0.35              # wanted stake; harness cap usually binds first
+MIN_NET_FLOW_SOL = 4.0       # net buy volume inside the window
+MIN_BUYERS = 8               # distinct buying wallets inside the window
+MAX_BUYER_SHARE = 0.50       # one wallet may not dominate the flow
+MIN_PRICE_UP = 0.15          # price gain across the window
+MAX_PRICE_UP = 0.50          # already vertical: too late
+NEAR_HIGH = 0.97             # price must sit near the window high
+MIN_REAL_RESERVE_SOL = 5.0   # curve must hold some real SOL
+MAX_REAL_RESERVE_SOL = 30.0  # near graduation the move is mostly done
+STAKE_SOL = 0.20              # wanted stake; harness cap usually binds first
 MIN_BUY_SOL = 0.01           # guardrail round-trip floor
 BUY_SLIPPAGE_BPS = 1500
 
