@@ -28,28 +28,28 @@ import makefun_bot  # noqa: E402
 SOL = makefun_bot.LAMPORTS_PER_SOL
 
 # --- entry filters -------------------------------------------------------
-MIN_AGE_SLOTS = 150          # let the first snipe wave pass
+MIN_AGE_SLOTS = 250          # let the first snipe wave pass
 WINDOW_TRADES = 40           # tape length the signal reads
-MIN_NET_FLOW_SOL = 0.8       # net buy volume inside the window
-MIN_BUYERS = 4               # distinct buying wallets inside the window
-MAX_BUYER_SHARE = 0.65       # one wallet may not dominate the flow
-MIN_PRICE_UP = 0.06          # price gain across the window
-MAX_PRICE_UP = 1.20          # already vertical: too late
+MIN_NET_FLOW_SOL = 2.0       # net buy volume inside the window
+MIN_BUYERS = 6               # distinct buying wallets inside the window
+MAX_BUYER_SHARE = 0.55       # one wallet may not dominate the flow
+MIN_PRICE_UP = 0.10          # price gain across the window
+MAX_PRICE_UP = 0.60          # already vertical: too late
 NEAR_HIGH = 0.96             # price must sit near the window high
-MIN_REAL_RESERVE_SOL = 1.5   # curve must hold some real SOL
-MAX_REAL_RESERVE_SOL = 90.0  # near graduation the move is mostly done
-STAKE_SOL = 1.5              # wanted stake; harness cap usually binds first
+MIN_REAL_RESERVE_SOL = 3.0   # curve must hold some real SOL
+MAX_REAL_RESERVE_SOL = 40.0  # near graduation the move is mostly done
+STAKE_SOL = 0.35              # wanted stake; harness cap usually binds first
 MIN_BUY_SOL = 0.01           # guardrail round-trip floor
 BUY_SLIPPAGE_BPS = 1500
 
 # --- exits ---------------------------------------------------------------
-STOP_LOSS = 0.18             # cut at -18% from entry price
-TRAIL_ARM = 0.10             # trailing stop arms after +10%
-TRAIL_GIVEBACK = 0.25        # sell 25% below the peak once armed
-MAX_HOLD_SLOTS = 1500        # ~10 minutes, then rotate
-FADE_NET_SOL = 1.2           # net sell flow that ends the ride early
-COOLDOWN_SLOTS = 200         # no re-entry right after an exit
-MAX_ENTRIES_PER_COIN = 2
+STOP_LOSS = 0.12             # cut at -18% from entry price
+TRAIL_ARM = 0.08             # trailing stop arms after +10%
+TRAIL_GIVEBACK = 0.15        # sell 25% below the peak once armed
+MAX_HOLD_SLOTS = 900        # ~10 minutes, then rotate
+FADE_NET_SOL = 0.8           # net sell flow that ends the ride early
+COOLDOWN_SLOTS = 600         # no re-entry right after an exit
+MAX_ENTRIES_PER_COIN = 1
 
 # --- guardrail pacing ----------------------------------------------------
 TARGET_ROUND_TRIPS = 24      # a little above the 20-coin bar
