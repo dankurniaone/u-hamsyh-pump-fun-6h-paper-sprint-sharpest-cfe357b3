@@ -30,15 +30,15 @@ SOL = makefun_bot.LAMPORTS_PER_SOL
 # --- entry filters -------------------------------------------------------
 MIN_AGE_SLOTS = 20           # young coins only: the asymmetry lives early
 WINDOW_TRADES = 40           # tape length the signal reads
-MIN_NET_FLOW_SOL = 0.25      # net buy volume inside the window
-MIN_BUYERS = 3               # distinct buying wallets inside the window
-MAX_BUYER_SHARE = 0.70       # one wallet may not dominate the flow
+MIN_NET_FLOW_SOL = 0.40      # net buy volume inside the window
+MIN_BUYERS = 4               # distinct buying wallets inside the window
+MAX_BUYER_SHARE = 0.60       # one wallet may not dominate the flow
 MIN_PRICE_UP = 0.0           # price gain across the window
-MAX_PRICE_UP = 0.80          # already vertical: too late
-NEAR_HIGH = 0.90             # price must sit near the window high
-MIN_REAL_RESERVE_SOL = 0.5   # curve must hold some real SOL
-MAX_REAL_RESERVE_SOL = 8.0   # past this the cheap entry is gone
-STAKE_SOL = 0.20              # wanted stake; harness cap usually binds first
+MAX_PRICE_UP = 0.50          # already vertical: too late
+NEAR_HIGH = 0.92             # price must sit near the window high
+MIN_REAL_RESERVE_SOL = 0.2   # curve must hold some real SOL
+MAX_REAL_RESERVE_SOL = 4.0   # past this the cheap entry is gone
+STAKE_SOL = 0.08              # wanted stake; harness cap usually binds first
 MIN_BUY_SOL = 0.01           # guardrail round-trip floor
 BUY_SLIPPAGE_BPS = 1500
 
