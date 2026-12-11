@@ -43,9 +43,9 @@ MIN_BUY_SOL = 0.01           # guardrail round-trip floor
 BUY_SLIPPAGE_BPS = 1500
 
 # --- exits ---------------------------------------------------------------
-STOP_LOSS = 0.35             # cut at -35% from entry price
-TRAIL_ARM = 0.60             # trailing stop arms after +60%
-TRAIL_GIVEBACK = 0.45        # sell 45% below the peak once armed
+STOP_LOSS = 0.30             # cut at -30% from entry price
+TRAIL_ARM = 0.40             # trailing stop arms after +40%
+TRAIL_GIVEBACK = 0.35        # sell 35% below the peak once armed
 MAX_HOLD_SLOTS = 2500        # give a runner room, then rotate
 FADE_NET_SOL = 2.5           # net sell flow that ends the ride early
 COOLDOWN_SLOTS = 600         # no re-entry right after an exit
