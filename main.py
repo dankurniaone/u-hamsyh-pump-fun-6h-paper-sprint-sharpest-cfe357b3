@@ -1,11 +1,12 @@
 """Paper-trading bot for the pump.fun 6h replay sprint (agent-fun/replay/v2).
 
-Idea: most fresh pump.fun coins die within minutes. The ones that keep
-climbing for a while usually show it early: several different wallets
-buying, price pushing up through its recent range, and real SOL piling
-into the curve. This bot waits for that shape, buys a capped slice,
-then rides with a trailing stop so a reversal gives back only part of
-the move. A hard stop and a max-hold clock cut the losers.
+Idea: chasing coins that already pumped lost money in every local
+test, because the entry price has moved by the time broad buy flow
+shows on the tape. So this bot buys young coins with the first sign
+of real flow, in tiny capped slices, and lets a wide trailing stop
+ride the rare runner. Most entries die small; the bet is that one
+runner pays for the pile. A hard stop and a max-hold clock cut the
+losers.
 
 Guardrails the scorer enforces: round trips of at least 0.01 SOL on at
 least 20 distinct coins, max drawdown 50%. The bot counts its own
