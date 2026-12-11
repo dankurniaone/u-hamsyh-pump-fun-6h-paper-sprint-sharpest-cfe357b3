@@ -46,8 +46,8 @@ BUY_SLIPPAGE_BPS = 1500
 STOP_LOSS = 0.30             # cut at -30% from entry price
 TRAIL_ARM = 0.40             # trailing stop arms after +40%
 TRAIL_GIVEBACK = 0.35        # sell 35% below the peak once armed
-MAX_HOLD_SLOTS = 6000        # give a runner room, then rotate
-FADE_NET_SOL = 5.0           # net sell flow that ends the ride early
+MAX_HOLD_SLOTS = 2500        # give a runner room, then rotate
+FADE_NET_SOL = 2.5           # net sell flow that ends the ride early
 COOLDOWN_SLOTS = 600         # no re-entry right after an exit
 MAX_ENTRIES_PER_COIN = 1
 
