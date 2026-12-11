@@ -13,26 +13,26 @@ that finishes above holding cash can take a paid place.
 
 ## How it trades
 
-Chasing coins that already pumped lost money in every local test:
-by the time broad buy flow shows on the tape, the entry price has
-moved and fees plus slippage eat the rest. So the bot buys young
-instead, where the payoff is lopsided. A coin qualifies when:
+Most fresh pump.fun coins die within minutes. The ones that keep
+climbing for a while tend to show it early: several different wallets
+buying, price pushing up through its recent range, real SOL piling
+into the curve. The bot waits for that shape before it buys:
 
-- it is at least 20 slots old, still in its first minutes
-- real reserve between 0.2 and 4 SOL, so the cheap entry still exists
-- price up at most 50% across the last 40 trades, near the window high
-- net buy flow of at least 0.4 SOL in the window, from at least four
-  distinct wallets, none of them over 60% of the buy volume
+- at least 150 slots old, so the first snipe wave has passed
+- real reserve between 1.5 and 90 SOL
+- price up 6% to 120% across the last 40 trades, sitting near the
+  window high
+- net buy flow of at least 0.8 SOL in the window, from at least four
+  distinct wallets, none of them over 65% of the buy volume
 
-Stake is 0.08 SOL wanted, and the harness caps any buy at 1% of the
+Stake is 1.5 SOL wanted, but the harness caps any buy at 1% of the
 coin's real reserve, so the cap usually binds first and stakes stay
-tiny. Most of these coins die. The bet is that one runner pays for
-the pile of small losses.
+small unless the curve is deep.
 
-Exits: a hard stop at -30%, a trailing stop that arms after +40% and
-sells 35% below the peak, a max hold of 2500 slots, and an early exit
-when recent flow turns to heavy net selling. After an exit the coin
-cools down for 600 slots, and no coin gets a second entry.
+Exits: a hard stop at -18%, a trailing stop that arms after +10% and
+sells 25% below the peak, a max hold of about ten minutes, and an
+early exit when recent flow turns to net selling. After an exit the
+coin cools down for 200 slots, and no coin gets more than two entries.
 
 The scorer's minimum bar is a round trip of at least 0.01 SOL on at
 least 20 distinct coins with max drawdown at most 50%. The bot counts
@@ -42,14 +42,13 @@ the count up as a last resort.
 
 ## Honest caveats
 
-This is a lottery ticket, not a proven edge. On the kit's dev window
-the bot finished at -0.088 SOL over 48 coins (win rate 14.6%, max
-drawdown 1.1%, guardrails met). All 20 rebuilt stress copies lost
-money too, median -0.16 SOL. The loss profile is small because the
-stakes are small; a paid place needs a runner in the final window,
-which is six hours of chain data that do not exist yet when entries
-close. Nothing in this repo claims the strategy makes money in
-expectation.
+This is a lottery ticket, not a proven edge. Earlier runs of this
+sprint format scored positive on the dev window and then lost on most
+or all of the rebuilt stress copies, because a handful of coins carry
+the whole result. The same can happen here: the dev window is one
+small sample, and the final window is six hours of chain data that do
+not exist yet when entries close. Nothing in this repo claims the
+strategy makes money in expectation.
 
 ## Layout
 
